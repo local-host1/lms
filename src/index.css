@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   ClassPulse Android-First Visual Style Engine
+   Supports 3 live presets: material | playful | minimal
+   + 5 Accent Colors + Light / Dark modes
+   ========================================================= */
+
+:root {
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --accent-strong: #3730a3;
+  --accent-fg: #ffffff;
+
+  --surface-bg: #f6f7fb;
+  --surface-card: #ffffff;
+  --surface-elevated: #f1f4fa;
+  --surface-border: rgba(15, 23, 42, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --radius-pill: 9999px;
+  --card-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --card-pad: 1rem;
+  --section-gap: 0.875rem;
+}
+
+.dark {
+  --surface-bg: #0b1120;
+  --surface-card: #131c31;
+  --surface-elevated: #1c2842;
+  --surface-border: rgba(148, 163, 184, 0.14);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --card-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+}
+
+/* Accent Palettes */
+[data-accent="indigo"] {
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+  --accent-strong: #4338ca;
+}
+[data-accent="emerald"] {
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --accent-strong: #047857;
+}
+[data-accent="amber"] {
+  --accent: #d97706;
+  --accent-soft: rgba(217, 119, 6, 0.14);
+  --accent-strong: #b45309;
+}
+[data-accent="rose"] {
+  --accent: #e11d48;
+  --accent-soft: rgba(225, 29, 72, 0.12);
+  --accent-strong: #be123c;
+}
+[data-accent="sky"] {
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --accent-strong: #0369a1;
+}
+
+/* Preset 1: Material You (Soft tonal elevation, generous rounded corners) */
+[data-style="material"] {
+  --radius-card: 22px;
+  --radius-btn: 16px;
+  --card-pad: 1rem;
+  --section-gap: 0.875rem;
+}
+
+/* Preset 2: Colorful & Playful (Vibrant gradients, bubbly corners, bold shadows) */
+[data-style="playful"] {
+  --radius-card: 26px;
+  --radius-btn: 20px;
+  --card-pad: 1.125rem;
+  --section-gap: 1rem;
+  --surface-bg: #fff8f3;
+  --card-shadow: 0 8px 22px -6px rgba(79, 70, 229, 0.16), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.dark[data-style="playful"] {
+  --surface-bg: #120f24;
+  --surface-card: #1d1836;
+  --surface-elevated: #28214a;
+}
+
+/* Preset 3: Minimal & Compact (Crisp borders, tight density for fast teacher entry) */
+[data-style="minimal"] {
+  --radius-card: 10px;
+  --radius-btn: 8px;
+  --card-pad: 0.75rem;
+  --section-gap: 0.5rem;
+  --card-shadow: none;
+  --surface-bg: #f8fafc;
+}
+.dark[data-style="minimal"] {
+  --surface-bg: #090d16;
+  --surface-card: #101622;
+}
+
+html, body {
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Reusable Theme-Aware Component Primitives */
+.cp-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: var(--card-pad);
+  transition: border-color 150ms ease, transform 150ms ease, background-color 150ms ease;
+}
+
+[data-style="playful"] .cp-card {
+  border-width: 1.5px;
+  border-color: color-mix(in srgb, var(--accent) 18%, var(--surface-border));
+}
+
+.cp-card-compact {
+  background-color: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+
+.cp-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border-radius: var(--radius-btn);
+  min-height: 44px;
+  font-weight: 600;
+  transition: opacity 150ms ease, transform 100ms ease;
+}
+.cp-btn-primary:active {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+
+[data-style="playful"] .cp-btn-primary {
+  background-image: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #ec4899));
+  box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.cp-btn-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-radius: var(--radius-btn);
+  min-height: 40px;
+  font-weight: 600;
+}
+.dark .cp-btn-soft {
+  color: color-mix(in srgb, var(--accent) 65%, #ffffff);
+}
+
+.cp-input {
+  width: 100%;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-btn);
+  color: var(--text-primary);
+  padding: 0.65rem 0.875rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.cp-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Safe area padding for Android gesture navigation */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars on horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
